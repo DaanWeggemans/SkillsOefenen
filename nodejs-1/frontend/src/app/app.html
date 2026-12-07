@@ -1,0 +1,152 @@
+<header class="topbar">
+  <div class="container topbar-inner">
+    <h1>Skills GearHub</h1>
+    <nav aria-label="Hoofdnavigatie">
+      <a href="#opdracht-a">Aanvragen</a>
+      <a href="#opdracht-b">Beheer & Uitleen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==========================================
+       OPDRACHT A: Formulier, Afhandeling & Weergave
+       ========================================== -->
+  <section id="opdracht-a" class="grid-2">
+    <article class="card">
+      <h2>Apparatuur aanvragen / Contact</h2>
+      <p class="subtitle">Dien een verzoek in voor AV- of IT-apparatuur.</p>
+
+      <form [formRoot]="formulier">
+        <label>
+          Naam
+          <input type="text" [formField]="formulier.name" placeholder="Jouw naam" />
+        </label>
+
+        <label>
+          E-mailadres
+          <input type="email" [formField]="formulier.email" placeholder="naam@voorbeeld.nl" />
+        </label>
+
+        <label>
+          Bericht / Gewenste apparatuur
+          <textarea [formField]="formulier.message" rows="3" placeholder="Bijv. Camera nodig voor vrijdag..."></textarea>
+        </label>
+
+        <button type="submit" class="btn-primary">Aanvraag versturen</button>
+
+        @if (formulierError()) {
+          <p class="alert error">{{ formulierError() }}</p>
+        }
+        @if (formulierSuccess()) {
+          <p class="alert success">{{ formulierSuccess() }}</p>
+        }
+      </form>
+    </article>
+
+    <article class="card">
+      <h2>Recente aanvragen ({{ aanvragen().length }})</h2>
+      <div class="list">
+        @for (item of aanvragen(); track item.id) {
+          <div class="list-item">
+            <div class="list-header">
+              <strong>{{ item.naam }}</strong>
+              <small>{{ item.email }}</small>
+            </div>
+            <p>{{ item.bericht }}</p>
+          </div>
+        } @empty {
+          <p class="muted">Nog geen aanvragen binnengekomen.</p>
+        }
+      </div>
+    </article>
+  </section>
+
+  <hr />
+
+  <!-- ==========================================
+       OPDRACHT B: Authenticatie & Uitlenen/Retourneren
+       ========================================== -->
+  <section id="opdracht-b" class="card">
+    @if (!loggedIn()) {
+      <div class="login-box">
+        <h2>Beheerderslogin</h2>
+        <p class="subtitle">Log in om apparatuur uit te lenen of retour te melden. (admin / skills2026)</p>
+
+        <form [formRoot]="login">
+          <label>
+            Gebruikersnaam
+            <input type="text" [formField]="login.username" />
+          </label>
+
+          <label>
+            Wachtwoord
+            <input type="password" [formField]="login.password" />
+          </label>
+
+          <button type="submit" class="btn-primary">Inloggen</button>
+
+          @if (loginError()) {
+            <p class="alert error">{{ loginError() }}</p>
+          }
+        </form>
+      </div>
+    } @else {
+      <div class="admin-header">
+        <div>
+          <h2>Apparatuur Overzicht</h2>
+          <p class="subtitle">Beheer de uitleenstatus van alle materialen.</p>
+        </div>
+        <button type="button" class="btn-outline" (click)="uitloggen()">Uitloggen</button>
+      </div>
+
+      <!-- Excellentie: Filterfunctie -->
+      <div class="filters">
+        <button [class.active]="filterStatus() === 'alles'" (click)="filterStatus.set('alles')">Alles</button>
+        <button [class.active]="filterStatus() === 'beschikbaar'" (click)="filterStatus.set('beschikbaar')">Beschikbaar</button>
+        <button [class.active]="filterStatus() === 'uitgeleend'" (click)="filterStatus.set('uitgeleend')">Uitgeleend</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Apparaat</th>
+              <th>Categorie</th>
+              <th>Status</th>
+              <th>Uitgeleend aan</th>
+              <th>Actie</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (apparaat of gefilterdeApparaten(); track apparaat.id) {
+              <tr>
+                <td><strong>{{ apparaat.naam }}</strong></td>
+                <td>{{ apparaat.categorie }}</td>
+                <td>
+                  <span class="badge" [class.badge-green]="apparaat.status === 'beschikbaar'" [class.badge-red]="apparaat.status === 'uitgeleend'">
+                    {{ apparaat.status }}
+                  </span>
+                </td>
+                <td>{{ apparaat.uitgeleend_aan || '-' }}</td>
+                <td>
+                  @if (apparaat.status === 'beschikbaar') {
+                    <button class="btn-small btn-primary" (click)="leenUit(apparaat)">Uitlenen</button>
+                  } @else {
+                    <button class="btn-small btn-success" (click)="retourneer(apparaat)">Retourneren</button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Skills Heroes Kwalificatie Oefenopdracht &copy; 2026</p>
+  </div>
+</footer>

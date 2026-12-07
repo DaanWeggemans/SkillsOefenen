@@ -1,0 +1,72 @@
+# ==========================================
+# Dependencies (anywhere)
+# ==========================================
+node_modules/
+jspm_packages/
+web_modules/
+.pnpm-store/
+
+# ==========================================
+# Angular & Build Outputs (anywhere)
+# ==========================================
+dist/
+tmp/
+out-tsc/
+bazel-out/
+.angular/
+.ng/
+.angular-cli.json
+build/
+*.tsbuildinfo
+*.tgz
+
+# ==========================================
+# Testing & Code Coverage (anywhere)
+# ==========================================
+coverage/
+test-output/
+.nyc_output/
+*.lcov
+.vscode-test/
+
+# ==========================================
+# Caches & Runtime Data (anywhere)
+# ==========================================
+.npm/
+.eslintcache
+.stylelintcache
+.node_repl_history
+.yarn-integrity
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ==========================================
+# Logs & Diagnostic Reports (anywhere)
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# ==========================================
+# IDE & OS Clutter (anywhere)
+# ==========================================
+**/.vscode/*
+!**/.vscode/settings.json
+!**/.vscode/tasks.json
+!**/.vscode/launch.json
+!**/.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db

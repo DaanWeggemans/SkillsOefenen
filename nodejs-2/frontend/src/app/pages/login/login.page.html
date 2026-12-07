@@ -1,0 +1,7 @@
+<form [formRoot]="request.form">
+    <input type="text" [formField]="request.form.email">
+    <validation-message key="email" [formRoot]="request"></validation-message>
+    <input type="text" [formField]="request.form.password">
+    <validation-message key="password" [formRoot]="request"></validation-message>
+    <button type="submit">Login</button>
+</form>
